@@ -733,30 +733,7 @@ function toggleMode() {
 
 // DOWNLOAD REPORT
 function downloadReport() {
-
-    let job = "{{ job }}";
-    let score = "{{ score }}";
-    let found = "{{ found_count }}";
-    let missing = "{{ missing_count }}";
-    let total = "{{ total_skills }}";
-    let strength = "{{ strength }}";
-
-    let text =
-`TALENTMATCH AI REPORT
-
-Job Role: ${job}
-ATS Score: ${score}%
-Found Skills: ${found}
-Missing Skills: ${missing}
-Total Skills: ${total}
-Profile Strength: ${strength}
-`;
-
-    let blob = new Blob([text], { type: "text/plain" });
-    let a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "TalentMatch_Report.txt";
-    a.click();
+    window.location.href = "/download_report";
 }
 
 // AI ASSISTANT
